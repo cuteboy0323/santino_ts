@@ -1,7 +1,8 @@
-var nombre = 'Alejandro';
-var edad = 49;
-var activo = true;
-var mensaje = "¡Hola desde TypeScrip!";
+"use strict";
+let nombre = 'Alejandro';
+let edad = 49;
+let activo = true;
+const mensaje = "¡Hola desde TypeScrip!";
 console.log(mensaje);
 // Funciones
 function sumar(a, b) {
@@ -10,52 +11,52 @@ function sumar(a, b) {
 console.log(sumar(4, 5));
 console.log(sumar(1000, 1500));
 function saludar(nombre) {
-    console.log("Hola ".concat(nombre !== null && nombre !== void 0 ? nombre : 'Invitado', "! Como estas?"));
+    console.log(`Hola ${nombre ?? 'Invitado'}! Como estas?`);
 }
 saludar("Santino");
 saludar();
 function saludarString(nombre) {
-    return "Hola ".concat(nombre !== null && nombre !== void 0 ? nombre : 'Invitado', "! Como estas?");
+    return `Hola ${nombre ?? 'Invitado'}! Como estas?`;
 }
 console.log(saludarString("Santino"));
 console.log(saludarString());
 // Objetos, Interfaces y Type alias
-var persona = {
+const persona = {
     nombre: "Santino",
     edad: 20,
     email: "santino@mail.com"
 };
-var persona1 = {
+const persona1 = {
     nombre: "Alejandro",
     edad: 49,
     email: "alejandro@mail.com"
 };
-var admin = {
+const admin = {
     nombre: "Alejandro",
     rol: "admin"
 };
-var user = {
+const user = {
     nombre: "Pendorcho",
     rol: "user"
 };
 // Clases
-var Animal = /** @class */ (function () {
-    function Animal(nombre // podes usar public, private, protected o readonly (scopes)
+class Animal {
+    nombre;
+    constructor(nombre // podes usar public, private, protected o readonly (scopes)
     ) {
         this.nombre = nombre;
         nombre = this.nombre;
     }
-    Animal.prototype.saludar = function () {
-        return "Hola, soy ".concat(this.nombre);
-    };
-    return Animal;
-}());
+    saludar() {
+        return `Hola, soy ${this.nombre}`;
+    }
+}
 // Union Types y Narrowing
-var id; // Esta variable acepta ambos
+let id; // Esta variable acepta ambos
 id = 123;
 id = "123";
 id = false;
-var prueba; // Permite cualquier asignacion
+let prueba; // Permite cualquier asignacion
 prueba = 123;
 prueba = "123";
 prueba = false;
@@ -69,17 +70,17 @@ function imprimir(valor) {
     }
 }
 // Arrays, Tuplas y Enums
-var numeros = [1, 23, 44];
-var palabras = ["asd", "asd"];
-var objetos = [{ clave: 1 }, { clave: 2 }, user, admin, persona, persona1, { nombre: "Alejandro", apellido: "Di Stefano" }];
-var arrays; // Podes armar una array de lo que quieras
-var matriz = [
+let numeros = [1, 23, 44];
+let palabras = ["asd", "asd"];
+let objetos = [{ clave: 1 }, { clave: 2 }, user, admin, persona, persona1, { nombre: "Alejandro", apellido: "Di Stefano" }];
+let arrays; // Podes armar una array de lo que quieras
+let matriz = [
     [1, 23, 44],
     [1, 23, 44],
     [1, 23, 44]
 ];
 // Tuplas
-var tuplaEjemplo = ["Santino", 20];
+let tuplaEjemplo = ["Santino", 20];
 // Enums
 var Rol;
 (function (Rol) {
@@ -87,6 +88,6 @@ var Rol;
     Rol[Rol["User"] = 1] = "User";
     Rol[Rol["Guest"] = 2] = "Guest";
 })(Rol || (Rol = {}));
-var administrador = Rol.Admin;
-var usuario = Rol.User;
-var invitado = Rol.Guest;
+let administrador = Rol.Admin;
+let usuario = Rol.User;
+let invitado = Rol.Guest;
